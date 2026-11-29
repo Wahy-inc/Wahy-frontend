@@ -9,7 +9,6 @@ import {
 	type ParentUpdateValues,
 } from "@/app/platform/lib/schemas/parent";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
-import { CopyCodeDialog } from "@/components/shared/copy-code-dialog";
 import { EmptyState } from "@/components/shared/empty-state";
 import { ErrorBanner } from "@/components/shared/error-banner";
 import { FieldInput } from "@/components/shared/field-input";
@@ -46,13 +45,10 @@ import {
 import {
 	addChild,
 	getParent,
-	regenerateInvite,
 	setParentActive,
 	updateParent,
 } from "@/lib/api/parents";
 import { errorMessage } from "@/components/shared/error-text";
-import { ApiError } from "@/lib/api/client";
-import { formatDateTime } from "@/lib/dates";
 import { formatCurrency } from "@/lib/format";
 import type {
 	ChildCreate,
@@ -62,7 +58,7 @@ import type {
 	StudentStatus,
 } from "@/lib/data-contracts";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ChevronLeft, KeyRound, Pencil, Plus } from "lucide-react";
+import { ChevronLeft, Pencil, Plus } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
@@ -304,10 +300,6 @@ export default function ParentDetailPage() {
 	const queryClient = useQueryClient();
 	const [editOpen, setEditOpen] = useState(false);
 	const [addChildOpen, setAddChildOpen] = useState(false);
-	const [invite, setInvite] = useState<{
-		invite_code: string;
-		invite_expires_at: string;
-	} | null>(null);
 
 	const {
 		data: parent,
@@ -324,21 +316,6 @@ export default function ParentDetailPage() {
 		void queryClient.invalidateQueries({ queryKey: ["parents", parentId] });
 		void queryClient.invalidateQueries({ queryKey: ["parents"] });
 	}, [queryClient, parentId]);
-
-	const regenerateMutation = useMutation({
-		mutationFn: () => regenerateInvite(parentId),
-		onSuccess: (data: { invite_code: string; invite_expires_at: string }) => {
-			setInvite({ invite_code: data.invite_code, invite_expires_at: data.invite_expires_at });
-			toast.success(t("parents.invite_regenerated"));
-		},
-		onError: (err: unknown) => {
-			toast.error(
-				err instanceof ApiError && err.status === 409
-					? err.message
-					: t("parents.invite_regenerate_failed"),
-			);
-		},
-	});
 
 	const setActiveMutation = useMutation({
 		mutationFn: (active: boolean) => setParentActive(parentId, active),
@@ -388,14 +365,6 @@ export default function ParentDetailPage() {
 						<Button variant="outline" onClick={() => setEditOpen(true)}>
 							<Pencil className="size-4" />
 							{t("common.edit")}
-						</Button>
-						<Button
-							variant="outline"
-							disabled={regenerateMutation.isPending}
-							onClick={() => regenerateMutation.mutate()}
-						>
-							<KeyRound className="size-4" />
-							{t("parents.regenerate_invite")}
 						</Button>
 						{parent.is_active ? (
 							<ConfirmDialog
@@ -552,19 +521,6 @@ export default function ParentDetailPage() {
 					}}
 				/>
 			) : null}
-			<CopyCodeDialog
-				open={invite !== null}
-				onOpenChange={(open) => {
-					if (!open) {
-						setInvite(null);
-					}
-				}}
-				title={t("parents.invite_code")}
-				description={t("parents.invite_code_desc")}
-				code={invite?.invite_code ?? ""}
-				expiresAt={invite ? formatDateTime(invite.invite_expires_at) : undefined}
-				expiresLabel={t("common.expires")}
-			/>
 		</div>
 	);
 }
