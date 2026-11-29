@@ -62,6 +62,8 @@
 		"email_label": "Correo electrónico",
 		"email_placeholder": "name@example.com",
 		"password_label": "Contraseña",
+		"show_password": "Mostrar contraseña",
+		"hide_password": "Ocultar contraseña",
 		"password_mismatch": "Las contraseñas no coinciden.",
 		"submitting": "Enviando...",
 		"activate": "Activar cuenta",

@@ -210,6 +210,7 @@ export default function NewParentPage() {
 										type="number"
 										min={0}
 										step="0.01"
+										required
 										error={errors.children?.[index]?.base_rate?.message}
 										{...register(`children.${index}.base_rate`, {
 											setValueAs: (value) => (value === "" ? undefined : value),

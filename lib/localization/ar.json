@@ -370,6 +370,8 @@
 		"email_label": "البريد الإلكتروني",
 		"email_placeholder": "name@example.com",
 		"password_label": "كلمة المرور",
+		"show_password": "إظهار كلمة المرور",
+		"hide_password": "إخفاء كلمة المرور",
 		"password_mismatch": "كلمتا المرور غير متطابقتين.",
 		"submitting": "جاري الإرسال...",
 		"activate": "تفعيل الحساب",
