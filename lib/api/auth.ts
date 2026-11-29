@@ -29,6 +29,7 @@ interface ResetCodeApiResponse {
 export interface SignUpRequest {
 	email: string;
 	password: string;
+	confirm_password: string;
 }
 
 export function signIn(payload: LoginRequest): Promise<TokenResponse> {

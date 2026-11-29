@@ -38,10 +38,10 @@ export default function SignUpPage() {
 		resolver: useZodResolver(signUpSchema),
 	});
 
-	const onSubmit = async ({ email, password }: SignUpValues) => {
+	const onSubmit = async ({ email, password, confirm_password }: SignUpValues) => {
 		setFormError(null);
 		try {
-			await signUp({ email, password });
+			await signUp({ email, password, confirm_password });
 			toast.success(t("auth.signed_up"));
 			router.replace("/platform/auth/signin");
 		} catch (err) {
