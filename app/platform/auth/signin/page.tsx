@@ -26,12 +26,14 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import type { TokenResponse } from "@/lib/data-contracts";
+import { Eye, EyeOff } from "lucide-react";
 
 export default function SignInPage() {
 	const { t } = useLocalization();
 	const router = useRouter();
 	const { refreshSession } = useSession();
 	const [formError, setFormError] = useState<string | null>(null);
+	const [showPassword, setShowPassword] = useState(false);
 
 	const {
 		register,
@@ -96,9 +98,27 @@ export default function SignInPage() {
 						/>
 						<FieldInput
 							label={t("auth.password_label")}
-							type="password"
+							type={showPassword ? "text" : "password"}
 							required
 							error={errors.password?.message}
+							trailingAction={
+								<Button
+									type="button"
+									variant="ghost"
+									size="icon-sm"
+									className="absolute end-1 top-1/2 -translate-y-1/2"
+									aria-label={t(
+										showPassword ? "auth.hide_password" : "auth.show_password",
+									)}
+									onClick={() => setShowPassword((visible) => !visible)}
+								>
+									{showPassword ? (
+										<EyeOff aria-hidden="true" />
+									) : (
+										<Eye aria-hidden="true" />
+									)}
+								</Button>
+							}
 							{...register("password")}
 						/>
 						<Button type="submit" disabled={isSubmitting}>

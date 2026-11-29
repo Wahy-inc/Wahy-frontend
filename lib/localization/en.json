@@ -370,6 +370,8 @@
 		"email_label": "Email",
 		"email_placeholder": "name@example.com",
 		"password_label": "Password",
+		"show_password": "Show password",
+		"hide_password": "Hide password",
 		"password_mismatch": "Passwords do not match.",
 		"submitting": "Submitting...",
 		"activate": "Activate account",

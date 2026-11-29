@@ -5,7 +5,8 @@ import {
 	FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import type { ComponentProps } from "react";
+import { cn } from "@/lib/utils";
+import type { ComponentProps, ReactNode } from "react";
 import { forwardRef } from "react";
 
 interface FieldInputProps extends ComponentProps<typeof Input> {
@@ -13,11 +14,12 @@ interface FieldInputProps extends ComponentProps<typeof Input> {
 	/** Error message shown under the field; also marks the input invalid. */
 	error?: string;
 	required?: boolean;
+	trailingAction?: ReactNode;
 }
 
 export const FieldInput = forwardRef<HTMLInputElement, FieldInputProps>(
 	function FieldInput(
-		{ label, error, required, id, className, ...props },
+		{ label, error, required, trailingAction, id, className, ...props },
 		ref,
 	) {
 		const inputId = id ?? props.name;
@@ -28,13 +30,26 @@ export const FieldInput = forwardRef<HTMLInputElement, FieldInputProps>(
 					{required ? <span className="text-destructive">*</span> : null}
 				</FieldLabel>
 				<FieldContent>
-					<Input
-						ref={ref}
-						id={inputId}
-						aria-invalid={error ? true : undefined}
-						className={className}
-						{...props}
-					/>
+					{trailingAction ? (
+						<div className="relative">
+							<Input
+								ref={ref}
+								id={inputId}
+								aria-invalid={error ? true : undefined}
+								className={cn(className, "pe-10")}
+								{...props}
+							/>
+							{trailingAction}
+						</div>
+					) : (
+						<Input
+							ref={ref}
+							id={inputId}
+							aria-invalid={error ? true : undefined}
+							className={className}
+							{...props}
+						/>
+					)}
 					<FieldError className="text-xs">{error}</FieldError>
 				</FieldContent>
 			</Field>

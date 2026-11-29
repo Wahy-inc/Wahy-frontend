@@ -23,11 +23,14 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
+import { Eye, EyeOff } from "lucide-react";
 
 export default function SignUpPage() {
 	const { t } = useLocalization();
 	const router = useRouter();
 	const [formError, setFormError] = useState<string | null>(null);
+	const [showPassword, setShowPassword] = useState(false);
+	const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
 	const {
 		register,
@@ -74,16 +77,54 @@ export default function SignUpPage() {
 						/>
 						<FieldInput
 							label={t("auth.password_label")}
-							type="password"
+							type={showPassword ? "text" : "password"}
 							required
 							error={errors.password?.message}
+							trailingAction={
+								<Button
+									type="button"
+									variant="ghost"
+									size="icon-sm"
+									className="absolute end-1 top-1/2 -translate-y-1/2"
+									aria-label={t(
+										showPassword ? "auth.hide_password" : "auth.show_password",
+									)}
+									onClick={() => setShowPassword((visible) => !visible)}
+								>
+									{showPassword ? (
+										<EyeOff aria-hidden="true" />
+									) : (
+										<Eye aria-hidden="true" />
+									)}
+								</Button>
+							}
 							{...register("password")}
 						/>
 						<FieldInput
 							label={t("auth.confirm_password")}
-							type="password"
+							type={showConfirmPassword ? "text" : "password"}
 							required
 							error={errors.confirm_password?.message}
+							trailingAction={
+								<Button
+									type="button"
+									variant="ghost"
+									size="icon-sm"
+									className="absolute end-1 top-1/2 -translate-y-1/2"
+									aria-label={t(
+										showConfirmPassword
+											? "auth.hide_password"
+											: "auth.show_password",
+									)}
+									onClick={() => setShowConfirmPassword((visible) => !visible)}
+								>
+									{showConfirmPassword ? (
+										<EyeOff aria-hidden="true" />
+									) : (
+										<Eye aria-hidden="true" />
+									)}
+								</Button>
+							}
 							{...register("confirm_password", {
 								validate: (value) =>
 									value === getValues("password") ||
