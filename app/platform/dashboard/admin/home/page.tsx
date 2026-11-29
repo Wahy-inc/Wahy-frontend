@@ -41,7 +41,7 @@ const quickLinks = [
 	{
 		href: "/platform/dashboard/admin/parents",
 		label: "Parents",
-		description: "Manage parents and invite codes",
+		description: "Manage parents and their children",
 		icon: Users,
 	},
 	{

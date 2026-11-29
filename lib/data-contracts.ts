@@ -657,17 +657,6 @@ export interface HTTPValidationError {
 	detail?: ValidationError[];
 }
 
-/** InviteCodeRead */
-export interface InviteCodeRead {
-	/** Invite Code */
-	invite_code: string;
-	/**
-	 * Invite Expires At
-	 * @format date-time
-	 */
-	invite_expires_at: string;
-}
-
 /**
  * InvoiceItemOverrideRequest
  * Request body for ``POST /invoices/{id}/overrides`` (sheikh-only).
@@ -1567,13 +1556,6 @@ export interface ParentCreate {
 /** ParentCreatedRead */
 export interface ParentCreatedRead {
 	parent: ParentDetailRead;
-	/** Invite Code */
-	invite_code: string;
-	/**
-	 * Invite Expires At
-	 * @format date-time
-	 */
-	invite_expires_at: string;
 }
 
 /** ParentDetailRead */

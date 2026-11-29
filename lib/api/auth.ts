@@ -16,13 +16,30 @@ import type {
 	UserMeRead,
 } from "../data-contracts";
 
-export interface InviteCodeResponse {
+export interface ResetCodeResponse {
+	code: string;
+	expires_at: string;
+}
+
+interface ResetCodeApiResponse {
 	invite_code: string;
 	invite_expires_at: string;
 }
 
+export interface SignUpRequest {
+	email: string;
+	password: string;
+}
+
 export function signIn(payload: LoginRequest): Promise<TokenResponse> {
 	return api<TokenResponse>("/api/v1/auth/signin", {
+		method: "POST",
+		body: payload,
+	});
+}
+
+export function signUp(payload: SignUpRequest): Promise<void> {
+	return api<void>("/api/v1/auth/signup", {
 		method: "POST",
 		body: payload,
 	});
@@ -54,13 +71,16 @@ export function listResetRequests(
 
 export function approveResetRequest(
 	requestId: number,
-): Promise<InviteCodeResponse> {
-	return api<InviteCodeResponse>(
+): Promise<ResetCodeResponse> {
+	return api<ResetCodeApiResponse>(
 		`/api/v1/auth/reset-requests/${requestId}/approve`,
 		{
 			method: "POST",
 		},
-	);
+	).then((response) => ({
+		code: response.invite_code,
+		expires_at: response.invite_expires_at,
+	}));
 }
 
 export function rejectResetRequest(requestId: number): Promise<void> {

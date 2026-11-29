@@ -10,7 +10,6 @@ import type {
 	ParentUpdate,
 	InvoiceWithItemsRead,
 } from "../data-contracts";
-import type { InviteCodeResponse } from "./auth";
 
 export interface Paginated<T> {
 	items: T[];
@@ -53,12 +52,6 @@ export function addChild(parentId: number, payload: ChildCreate): Promise<ChildR
 	return api<ChildRead>(`/api/v1/parents/${parentId}/children`, {
 		method: "POST",
 		body: payload,
-	});
-}
-
-export function regenerateInvite(parentId: number): Promise<InviteCodeResponse> {
-	return api<InviteCodeResponse>(`/api/v1/parents/${parentId}/invite/regenerate`, {
-		method: "POST",
 	});
 }
 

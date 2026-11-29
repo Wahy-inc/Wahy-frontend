@@ -7,7 +7,6 @@ import {
 	type ChildValues,
 	type ParentCreateValues,
 } from "@/app/platform/lib/schemas/parent";
-import { CopyCodeDialog } from "@/components/shared/copy-code-dialog";
 import { ErrorBanner } from "@/components/shared/error-banner";
 import { FieldInput } from "@/components/shared/field-input";
 import { PageHeader } from "@/components/shared/page-header";
@@ -20,7 +19,6 @@ import {
 	CardTitle,
 } from "@/components/ui/card";
 import { ApiError } from "@/lib/api/client";
-import { formatDateTime } from "@/lib/dates";
 import { createParent } from "@/lib/api/parents";
 import type { ParentCreate } from "@/lib/data-contracts";
 import { ChevronLeft, Plus, Trash2 } from "lucide-react";
@@ -42,10 +40,6 @@ const emptyChild: ChildValues = {
 export default function NewParentPage() {
 	const { t } = useLocalization();
 	const [formError, setFormError] = useState<string | null>(null);
-	const [invite, setInvite] = useState<{
-		code: string;
-		expires_at: string;
-	} | null>(null);
 
 	const {
 		register,
@@ -85,11 +79,7 @@ export default function NewParentPage() {
 			})),
 		};
 		try {
-			const response = await createParent(payload);
-			setInvite({
-				code: response.invite_code,
-				expires_at: response.invite_expires_at,
-			});
+			await createParent(payload);
 			toast.success(t("parents.created_success"));
 		} catch (err) {
 			if (err instanceof ApiError) {
@@ -247,19 +237,6 @@ export default function NewParentPage() {
 				</div>
 			</form>
 
-			<CopyCodeDialog
-				open={invite !== null}
-				onOpenChange={(open) => {
-					if (!open) {
-						setInvite(null);
-					}
-				}}
-				title={t("parents.invite_code")}
-				description={t("parents.invite_code_desc")}
-				code={invite?.code ?? ""}
-				expiresAt={invite ? formatDateTime(invite.expires_at) : undefined}
-				expiresLabel={t("common.expires")}
-			/>
 		</div>
 	);
 }

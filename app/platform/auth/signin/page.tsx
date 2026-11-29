@@ -107,10 +107,10 @@ export default function SignInPage() {
 					</form>
 					<div className="mt-6 flex flex-col items-center gap-2 border-t pt-4 text-sm">
 						<Link
-							href="/platform/auth/activate"
+							href="/platform/auth/signup"
 							className="text-primary hover:underline"
 						>
-							{t("auth.have_invite_code")}
+							{t("auth.sign_up_link")}
 						</Link>
 						<Link
 							href="/platform/auth/reset-request"
