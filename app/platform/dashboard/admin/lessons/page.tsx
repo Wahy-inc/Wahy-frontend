@@ -46,7 +46,7 @@ import { AttendanceStatus, LessonRead, ScheduleRead, StudentRead, type LessonCre
 import { formatDate, formatTime, todayISO } from "@/lib/dates";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ScrollText } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Controller, useForm, type Resolver } from "react-hook-form";
 import { toast } from "sonner";
 
@@ -83,6 +83,7 @@ export default function AdminLessonsPage() {
 	const { t } = useLocalization();
 	const queryClient = useQueryClient();
 	const [file, setFile] = useState<File | null>(null);
+	const fileInputRef = useRef<HTMLInputElement>(null);
 
 	const form = useForm<LessonFormValues>({
 		resolver: useZodResolver(lessonCreateSchema) as Resolver<LessonFormValues>,
@@ -134,9 +135,14 @@ export default function AdminLessonsPage() {
 			queryClient.invalidateQueries({ queryKey: ["calendar-grid"] });
 			toast.success(t("lessons.create_success"));
 			form.reset(defaultValues);
-			if (file && payload.schedule_id > 0) {
+			const attachedFile = file;
+			setFile(null);
+			if (fileInputRef.current) {
+				fileInputRef.current.value = "";
+			}
+			if (attachedFile && payload.schedule_id > 0) {
 				try {
-					await uploadClassFile(payload.schedule_id, file);
+					await uploadClassFile(payload.schedule_id, attachedFile);
 					queryClient.invalidateQueries({
 						queryKey: ["class-files", payload.schedule_id],
 					});
@@ -145,7 +151,6 @@ export default function AdminLessonsPage() {
 					toast.error(errorMessage(err));
 				}
 			}
-			setFile(null);
 		},
 		onError: (err: unknown) =>
 			toast.error(
@@ -319,6 +324,7 @@ export default function AdminLessonsPage() {
 								<Label>{t("lessons.attach_file")}</Label>
 								<Input
 									type="file"
+									ref={fileInputRef}
 									onChange={(event) => {
 										setFile(event.target.files?.[0] ?? null);
 									}}
